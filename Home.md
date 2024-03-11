@@ -1,3 +1,3 @@
 Welcome to the mir wiki!
 
-TBD
+Find all you needs in the table of content
