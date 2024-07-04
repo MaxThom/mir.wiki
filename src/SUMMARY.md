@@ -1,8 +1,6 @@
 # Summary
 
-![Mir](./logos/mir_alpha.png)
-
-[Introduction](./README.md)
+[Introduction](./intro.md)
 
 ---
 
