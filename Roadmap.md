@@ -74,7 +74,7 @@ is much incertainties about the feasibility of that one
   - [x] Create builder or Option patterns for sdk
   - [x] Have Hearthbeat functionality implemented
   - [x] Config and Logging setup
-  - [ ] How do we publish a library? Pkg folder instead of sdks?
+  - [x] How do we publish a library? Pkg folder instead of sdks?
   - [x] Design the event system
     - [x] How to publish new event
     - [x] How to catch those events
@@ -142,38 +142,39 @@ as well as the supporting tooling and visualization
 
 #### Server Module
 
-- [ ] Can define commands in protobuf schema
-- [ ] Send command with Targets and JSON payload to target multiple devices
+- [x] Can define commands in protobuf schema
+- [x] Send command with Targets and JSON payload to target multiple devices
 
 #### CLI/TUI
 
-- [ ] Explore commands
-- [ ] Be able to send commands via  window with parameters based on the schema
+- [x] Explore commands
+- [x] Be able to send commands via  window with parameters based on the schema
+- [ ] Send and explore in TUI
 
 #### Device SDK
 
-- [ ] Custom Protobuff annotation for Mir System for commands
-- [ ] Added commands handler to the SDK
+- [x] Custom Protobuff annotation for Mir System for commands
+- [x] Added commands handler to the SDK
 
 #### Module SDK
 
-- [ ] Add new set of events regarding commands
+- [x] Add new set of events regarding commands
 
 ### Testing
 
-- [ ] Integration test for the command module
+- [x] Integration test for the command module
 
 ### Improvements/Tech dett
 
+- [ ] Module SDK rewrite
 
 ### Ergonomics
 
+- [x] CLI Improvements for device, telemetry and cmds
+- [x] CLI for serve Mir backend
+- [x] CLI for swarm to mimic device
+- [x] VsCode tasks
 
-### Testing
-
-### Improvements/Tech dett
-
-### Ergonomics
 
 ## v0.4.0 Twin Module
 
@@ -192,7 +193,7 @@ Twin module to tackle the configuration mangement of devices. Flow of desired pr
 
 #### Device SDK
 
-- [ ] Custom Protobuff annotation for Mir System for properties
+- [x] Custom Protobuff annotation for Mir System for properties
 - [ ] Add desired properties handler to the SDK
 - [ ] Add reported properties function
 

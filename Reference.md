@@ -9,3 +9,7 @@
 
 look at GitBook
 look at WrapStream
+
+## UI
+https://www.penguinui.com/
+https://flowbite.com/blog/how-to-use-flowbite-ui-components-with-laravel-and-alpine-js/
