@@ -2,26 +2,16 @@
 
 ## Bug
 
-- [ ] add to tooltip for newly created device
-- [ ] search bug
-
 ## Immediate
 
-- [ ] redo sdk
-- [ ] test for device sdk with commands
-- [ ] test for module sdk on new events/request
-- [ ] errors in CLI
-- [x] serve cli
-- [x] swarm
-- [ ] readme
-
+- [ ] audit module
+  - [ ] capture all events
+  - [ ] write to store
+  - [ ] link to device
+  - [ ] cli
 
 ## Refactoring
 
-- [ ] redo module sdk
-      - add request headers and original request
-      - error of request also to be unwrap in sdk
-      - for server request listen, return error or the exact type
 - [ ] redo cli and tui with module sdk
 - [ ] get rid of surrealdb
 - [ ] surreal update api, maybe try to remove optional
@@ -31,28 +21,50 @@
       - need to be able to configure which influx bucket and surreal database
         maybe read config config files of the individual app, else use defaults
 
-## Core
+## Event Store
 
-- [ ] device update patch
-
-## Protoflux
-
-- [ ] prometheus metrics (jitter, tlm_count, schema_req, schema_err, etc)
-- [ ] work on protodash
-- [ ] tui for telemetry
-- [ ] schema force update or version or something
-
-## Protocmd
-
-- [ ] Prometheus metrics
-- [ ] tui
+- [ ] add a new event object in surreal
+- [ ] liscen to all events and write to event store
+- [ ] new event object part of an event with msg, desc, related object
+      Event: {id: uuidv7, title: "device online", message: "device 'xx' has came online", related: {api:"device", apiVersion:"v1alpha", name:"xx", namespace:"default"}}
+- [ ] Payload is the related object
+- [ ] The event could be in a header, cbor, protobuf, or json
 
 ## Ergonomics
 
 ## General Improvements
 
-- [ ] add a self identifier for each mir sdk user which is the app-name +  generated guid.
-      each request from the sdk should have this identifier. Subsequent request such as events
-      should have this id. With this, a service can subcribe to a device update event as well
-      as publishing device update events. This will prevent a loop of request/events.
-- [ ] add a new token to msg subjects for namespace of instances of mir
+- [ ] cli edit config and/or write default if not there
+- [ ] cli log to see log of cli
+
+## Roadmap
+
+- [ ] Monitoring
+  - [x] Metrics
+  - [ ] Dashboards
+  - [ ] Alerts & Alarm with Grafana and Influx
+  - [ ] Dashboards with influx/surreal data
+- [ ] Productions
+  - [ ] Docker
+  - [ ] Template container for device sdk
+  - [ ] Kubernetes/Helm
+  - [ ] Performance analysis
+- [ ] Event Module
+  - [ ] Code
+  - [ ] Tests
+  - [ ] CLI
+  - [ ] watch events
+- [ ] DeviceSDK
+  - [ ] Msg store
+  - [ ] Host metrics https://github.com/shirou/gopsutil
+  - [ ] Buf documentation/template
+  - [ ] DeviceID (MAC, random, etc [save to kv store])
+  - [ ] Custom Routes
+- [ ] ModuleSDK
+  - [ ] Documentation
+  - [ ] Improvements
+  - [ ] Custom Routes
+- [ ] Tui
+  - [ ] Cfg
+  - [ ] Cmd
+  - [ ] Tlm

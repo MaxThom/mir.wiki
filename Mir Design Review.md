@@ -77,6 +77,7 @@ TODO one app in front of the db or many app access
 TODO think on how to restrict the api in terms of what to update.
 - one endpoint for each type of modification and control?
 - just update endpoint with a token or header indicating rights or source
+
 #### 4.1.2 Twin Module
 
 The Twin module gives life to devices with digital twin. It is a digital representation of a physical or virtual device. It stores device metadata, configuration, and state information, allowing the system to manage and monitor devices remotely.
@@ -115,42 +116,6 @@ Twin is the reconciliation logic between desired properties and reported propert
   }
 }
 ```
-
-Alternative with label and annotations at root
-
-```json
-{
-  "apiVersion": "v1alpha",
-  "meta": {
-    "deviceId": "0xf123"
-    "name": "tempsens_vent_alpha232"
-    "disabled": false,
-  ,
-  "labels": {
-    "factory": "A"
-    "airVent": "alpha232"
-  },
-  "annotations": {
-    "mir/device/description": "Sensing environement data in vents",
-    "deviceType": "temperatureSensor"
-  }
-  "properties": {
-    "desired": {
-      "interval": "60s",
-      "heisteresist": 0.05 // TODO look for the spelling of that bloody word
-    },
-    "reported": {
-      "temperature": 24,
-      "humidity": 49
-    }
-  },
-  "status": {
-    "online": true,
-    "lastHearthbeat": "24-23-2024T16:34:32Z"
-  }
-}
-```
-
 
 ##### 4.1.2.1 Twin Templates
 
@@ -322,7 +287,7 @@ The goal of events is to have an easy way to extend the Mir ecosystem by subscri
 
 #### 4.1.4 Telemetry Module
 
-The telemetry module goal is to create a way for a device to push telemetry in an ergonomic and performant way. Gathering the telemetry to be sent by a device is, for most cases, a short task. On the other hand, creating the ingestion system, a User Interface to display the data and have an alerting system is another story. Mir Telemetry module goal is to provide all of that out of the box, to give an all battery included user experience. 
+The telemetry module goal is to create a way for a device to push telemetry in an ergonomic and performant way. Gathering the telemetry to be sent by a device is, for most cases, a short task. On the other hand, creating the ingestion system, a User Interface to display the data and have an alerting system is another story. Mir Telemetry module goal is to provide all of that out of the box, to give an all battery included user experience.
 
 To enable ergonomics and performance, Protobuff is used to define a schema of the telemetry. With a schema solution, we can read it at runtime to generate the ingestion functions as well as different tools such as a Grafana dashboards and more. Using InfluxDB as the timeseries database, we can have access to their alerting system and other toolings.
 
@@ -330,11 +295,11 @@ The difficulty arises in how do you define the schema and where do you store it.
 1.  Handshake on device startup
 2. Manually upload to store
 
-#### 4.1.4.1 Handshake 
+#### 4.1.4.1 Handshake
 
 1. Device startup
 2. Device send schema as byte
-3. Protoflux receives it and creates an entry in its map of map with deviceid as first key, protomessage as second key and ingestion function as value. 
+3. Protoflux receives it and creates an entry in its map of map with deviceid as first key, protomessage as second key and ingestion function as value.
 	- The deviceid comes from the message subject
 	- The proto message name is either subject or header
 4. Upon receiving the schema, Protoflux will also save the schema in Nats KeyValue store, where key is the device id an schema is the value. Upon s
@@ -349,14 +314,14 @@ sequenceDiagram
 	nats-->>pf: list of schemas per device
 	pf->>pf: Generate ingestion functions per device
     dev->>nats: On startup, send schema *2
-    nats-->>+pf: send schema 
+    nats-->>+pf: send schema
     pf->>pf: Compare with stored schema
     alt is equivalent
     pf->>pf: do nothing
     else is different or non existent *3
     pf->>pf: create new ingestion functions based on schema
     pf->>nats: write new schema to kv store
-    nats-->>pf: 
+    nats-->>pf:
     end
     dev->>nats: send telemtry
     nats-->>pf: receives telemetry
@@ -371,7 +336,7 @@ sequenceDiagram
 	nats-->>pf: receives schema
 	pf->>pf: create ingesting function
 	pf->>nats: write schema to kv store
-	nats-->>pf: 
+	nats-->>pf:
 	end
     end
     pf->>pf: deserialize telemetry
@@ -382,19 +347,19 @@ sequenceDiagram
 	nats-->>pf: receives schema
 	pf->>pf: create ingesting function
 	pf->>nats: write schema to kv store
-	nats-->>pf: 
+	nats-->>pf:
     end
     pf->>inf: write to store *4
 ```
 
-*1. How to organize the data? 
-- key is device id and value is schema in byte 
+*1. How to organize the data?
+- key is device id and value is schema in byte
 - do we organize by schema name instead? that would agglomerate the number of keys per schema instead of per device, but that would make annoying to maintain a proper naming
 - or we could have a key be an hash of the schema. would not work, it need to map a device.
 
 *1a. We could also lazy load instead of loading everything. It could be a feature flag.
 *2. Instead of send schema on startup, we could start straight sending telemetry
-*3. Use history feature of Nats KV on deviceid schema's 
+*3. Use history feature of Nats KV on deviceid schema's
 *4. For table name, it would be the schema name so its the dev responsability to maintant that. each table would be one of the following:
 - **\<schema_name>_<message_name>** *(preference)*
 - \<schema_name>, each column as the message_name as prefix
@@ -416,14 +381,48 @@ The handshake approach has great flexibility and reduce the hassle of schema ver
 - Option 4: <deviceid\>.\<version\>.\<function\>
 
 Tech:
-- Option 1: do we allow only proto commands? 
-	- users can define their proto command in the proto schema. 
+- Option 1: do we allow only proto commands?
+	- users can define their proto command in the proto schema.
 	- using the schema, we can send commands in UI via JSON to proto or proto struct directly in code
 	- for the systems command, like request the schema, we can store the proto:
 		1. in mir device sdk, could be cyclic problem ?
 		2. in mir api folder, could be the best
 	- proto message name is a header like for telemetry
 - Option
+
+
+#### 4.1.5 Configuration Module
+
+```proto
+message EnvironmentTlm {
+	option (mir.device.v1.message_type) = MESSAGE_TYPE_DESIRED_PROPERTIES;
+	option (mir.device.v1.meta) = {
+	};
+
+	int32 datarate = 1;
+}
+```
+
+Each message of desired properties type are stored on the device twin. They are
+handled like a command receive.
+
+User updated the desired properties on the device twin, server write it to disk and send it to device.
+The DeviceSDK receives similar to the same pattern of a commands.
+
+The DeviceSDK has a SendReportedProperties method that takes a proto.Message as arguments and it get written to the device twin by the server.
+
+Could be nice to have them stack.
+
+The messages get written to the twin using the proto message name.
+
+- Could be short name?
+- Could be a meta field that overwrite the name
+- Could be full name if there a collision
+
+Using
+
+
+
 ### 4.2 Detailed Design
 
 Dive into the detailed design of each module, including class diagrams, data flow diagrams, and other relevant details.

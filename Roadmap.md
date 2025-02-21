@@ -166,7 +166,7 @@ as well as the supporting tooling and visualization
 
 ### Improvements/Tech dett
 
-- [ ] Module SDK rewrite
+- [x] Module SDK rewrite
 
 ### Ergonomics
 
@@ -184,7 +184,7 @@ Twin module to tackle the configuration mangement of devices. Flow of desired pr
 
 #### Server Module
 
-- [ ] Can define properties in protobuf schema
+- [x] Can define properties in protobuf schema
 	  	or maybe JSON is better since it will be hard with the twin template
 
 #### CLI/TUI
@@ -194,12 +194,12 @@ Twin module to tackle the configuration mangement of devices. Flow of desired pr
 #### Device SDK
 
 - [x] Custom Protobuff annotation for Mir System for properties
-- [ ] Add desired properties handler to the SDK
-- [ ] Add reported properties function
+- [x] Add desired properties handler to the SDK
+- [x] Add reported properties function
 
 #### Module SDK
 
-- [ ] Add new set of events regarding propeties
+- [x] Add new set of events regarding propeties
 - [ ] create the twin template features
 
 ### Testing
@@ -253,15 +253,13 @@ and conternarization
 
 - [ ] Containerize all services
 - [ ] Provide template container for sdk
-- [ ] Create Docker Compose for each and one all together
+- [x] Create Docker Compose for each and one all together
 
-- [ ] Create set of pipelines for unit and integration testing
-- [ ] Pipeline to release binaries of each interfaces or services
+- [x] Create set of pipelines for unit and integration testing
+- [x] Pipeline to release binaries of each interfaces or services
 - [ ] Pipeline for publishing containers
 
-- [ ] Make sure the sdks are available via go get/install
-
-
+- [x] Make sure the sdks are available via go get/install
 
 ## v0.7.0 Swarm
 
