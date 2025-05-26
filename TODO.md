@@ -4,11 +4,19 @@
 
 ## Immediate
 
-- [ ] audit module
-  - [ ] capture all events
-  - [ ] write to store
-  - [ ] link to device
-  - [ ] cli
+- [ ] Refactoring
+  - [x] change apiVersion/Name to
+        apiVersion: mir/v1alpha
+        kind: [event|device]
+  - [ ] combine api
+  - [ ] hide api
+  - [x] mir_models to become mir_v1
+  - [ ] put transform close to api
+  - [ ] event/device/object type to private
+  - [ ] core update device reported props
+  - [ ] Tests
+    - [ ] Remove all sleep for sync channels
+    - [ ] Set infra from bash file instead in main
 
 ## Refactoring
 
@@ -21,16 +29,9 @@
       - need to be able to configure which influx bucket and surreal database
         maybe read config config files of the individual app, else use defaults
 
-## Event Store
-
-- [ ] add a new event object in surreal
-- [ ] liscen to all events and write to event store
-- [ ] new event object part of an event with msg, desc, related object
-      Event: {id: uuidv7, title: "device online", message: "device 'xx' has came online", related: {api:"device", apiVersion:"v1alpha", name:"xx", namespace:"default"}}
-- [ ] Payload is the related object
-- [ ] The event could be in a header, cbor, protobuf, or json
-
 ## Ergonomics
+
+- [ ] Tool to see data in badger
 
 ## General Improvements
 
@@ -41,21 +42,21 @@
 
 - [ ] Monitoring
   - [x] Metrics
-  - [ ] Dashboards
+  - [x] Dashboards
   - [ ] Alerts & Alarm with Grafana and Influx
-  - [ ] Dashboards with influx/surreal data
+  - [x] Dashboards with influx/surreal/grafana data
 - [ ] Productions
   - [ ] Docker
   - [ ] Template container for device sdk
-  - [ ] Kubernetes/Helm
+  - [ ] Kubernetes/Helm, helm in the code and pushing chart to a registry
   - [ ] Performance analysis
-- [ ] Event Module
-  - [ ] Code
-  - [ ] Tests
-  - [ ] CLI
-  - [ ] watch events
+- [x] Event Module
+  - [x] Code
+  - [x] Tests
+  - [x] CLI
+  - [x] watch events
 - [ ] DeviceSDK
-  - [ ] Msg store
+  - [x] Msg store
   - [ ] Host metrics https://github.com/shirou/gopsutil
   - [ ] Buf documentation/template
   - [ ] DeviceID (MAC, random, etc [save to kv store])
@@ -64,7 +65,18 @@
   - [ ] Documentation
   - [ ] Improvements
   - [ ] Custom Routes
+  - [ ] Better reconnections
 - [ ] Tui
   - [ ] Cfg
   - [ ] Cmd
   - [ ] Tlm
+
+## Future
+
+- [ ] DeviceSDK
+  - [ ] Bbolt integration (choose between that and badger)
+  - [ ] Tool to see data in badger
+  - [ ] Disk size limits as well as TTL
+- [ ] Scope in namespace
+- [ ] Service in trigger chain
+- [ ] Autotwin template

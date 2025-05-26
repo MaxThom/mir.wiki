@@ -217,7 +217,7 @@ The goal is too focus on SDK requirements or QOL that are not bound to a module
 
 #### Device SDK
 
-- [ ] Add local storage for message in case of network outage
+- [x] Add local storage for message in case of network outage
 - [ ] Add the ability to publish to custom routes
 
 #### Module SDK

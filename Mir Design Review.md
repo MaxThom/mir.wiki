@@ -86,7 +86,7 @@ Twin is the reconciliation logic between desired properties and reported propert
 
 ```json
 {
-  "apiVersion": "v1alpha",
+  "apiVersion": "mir/v1alpha",
   "meta": {
     "deviceId": "0xf123"
     "name": "tempsens_vent_alpha232"
@@ -123,7 +123,7 @@ A Twin Template is a JSON patch that defines the desired state of a device twin.
 
 ```json
 {
-  "apiVersion": "v1alpha",
+  "apiVersion": "mir/v1alpha",
   "meta": {
     "templateId": "airvents_temp_sensors",
     "event": ".create" // Empty mean manually triggered
@@ -161,7 +161,7 @@ Together, this gives the ability to automatically apply a template to a device w
 
 ```json
 {
-  "apiVersion": "v1alpha",
+  "apiVersion": "mir/v1alpha",
   "meta": {
     "templateId": "airvents_temp_sensors",
     "event": "device.create" // Empty mean manually triggered
