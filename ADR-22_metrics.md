@@ -1,6 +1,6 @@
 # Architecture Design Record
 
-## ADR-21, Metrics
+## ADR-22, Metrics
 
 - [ ] add health metrics
 

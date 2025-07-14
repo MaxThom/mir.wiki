@@ -5,8 +5,9 @@
 ## Immediate
 
 - [ ] Refactoring
-  - [ ] Tests
-    - [ ] Set infra from bash file instead in main
+  - [x] Tests
+    - [x] Set infra from bash file instead in main
+  - [x] Upgrade Surreal to v2
 - [ ] Features
   - [x] Custom Routes
   - [x] IdGenerator
@@ -15,14 +16,11 @@
 - [ ] Documentation
 - [ ] CLI Tool template
   - [ ] new command to generate config of device
-- [ ] Integrate TimescaleDB
-
 
 ## Refactoring
 
 - [x] redo cli and tui with module sdk
-- [ ] get rid of surrealdb
-- [ ] refactor integration test so they can be runned individually
+- [x] refactor integration test so they can be runned individually
       - need to be able to configure which influx bucket and surreal database
         maybe read config config files of the individual app, else use defaults
 
