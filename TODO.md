@@ -2,6 +2,8 @@
 
 ## Bug
 
+- [ ] Core reload devices if db d/c
+
 ## Immediate
 
 - [ ] Refactoring
@@ -19,11 +21,6 @@
 
 ## Refactoring
 
-- [x] redo cli and tui with module sdk
-- [x] refactor integration test so they can be runned individually
-      - need to be able to configure which influx bucket and surreal database
-        maybe read config config files of the individual app, else use defaults
-
 ## Ergonomics
 
 - [ ] Tool to see data in badger
@@ -38,11 +35,11 @@
   - [x] Dashboards
   - [ ] Alerts & Alarm with Grafana and Influx
   - [x] Dashboards with influx/surreal/grafana data
-- [ ] Productions
-  - [ ] Docker
-  - [ ] Template container for device sdk
-  - [ ] Kubernetes/Helm, helm in the code and pushing chart to a registry
-  - [ ] Performance analysis
+- [x] Productions
+  - [x] Docker
+  - [x] Template container for device sdk
+  - [x] Kubernetes/Helm, helm in the code and pushing chart to a registry
+  - [x] Performance analysis
 - [x] Event Module
   - [x] Code
   - [x] Tests
@@ -51,18 +48,18 @@
 - [ ] DeviceSDK
   - [x] Msg store
   - [ ] Host metrics https://github.com/shirou/gopsutil
-  - [ ] Buf documentation/template
+  - [x] Buf documentation/template
   - [x] DeviceID (MAC, random, etc [save to kv store])
   - [x] Custom Routes
-- [ ] ModuleSDK
-  - [ ] Documentation
+- [x] ModuleSDK
+  - [x] Documentation
   - [x] Improvements
   - [x] Custom Routes
   - [x] Better reconnections
-- [ ] Tui
-  - [ ] Cfg
-  - [ ] Cmd
-  - [ ] Tlm
+- [x] Tui
+  - [x] Cfg
+  - [x] Cmd
+  - [x] Tlm
 
 ## Future
 

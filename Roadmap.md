@@ -110,7 +110,7 @@ as well as the visualiazing tools for the data
 
 #### Module SDK
 
-- [ ] Add new set of events regarding telemetry
+- [x] Add new set of events regarding telemetry
 - [x] Add stream subscriptions
 
 ### Testing
@@ -149,7 +149,7 @@ as well as the supporting tooling and visualization
 
 - [x] Explore commands
 - [x] Be able to send commands via  window with parameters based on the schema
-- [ ] Send and explore in TUI
+- [x] Send and explore in TUI
 
 #### Device SDK
 
@@ -218,12 +218,12 @@ The goal is too focus on SDK requirements or QOL that are not bound to a module
 #### Device SDK
 
 - [x] Add local storage for message in case of network outage
-- [ ] Add the ability to publish to custom routes
+- [x] Add the ability to publish to custom routes
 
 #### Module SDK
 
-- [ ] Add the ability to subscribe to custome route
-- [ ] Look at replacing SurrealDB with NatsIO Keyvalue or Badger
+- [x] Add the ability to subscribe to custome route
+- [x] Look at replacing SurrealDB with NatsIO Keyvalue or Badger
 
 ### Testing
 
@@ -243,7 +243,7 @@ and conternarization
 
 ### Testing
 
-- [ ] Add env var for integration test if run
+- [x] Add env var for integration test if run
 
 ### Improvements/Tech dett
 
@@ -251,13 +251,13 @@ and conternarization
 
 ### DevOps
 
-- [ ] Containerize all services
-- [ ] Provide template container for sdk
+- [x] Containerize all services
+- [x] Provide template container for sdk
 - [x] Create Docker Compose for each and one all together
 
 - [x] Create set of pipelines for unit and integration testing
 - [x] Pipeline to release binaries of each interfaces or services
-- [ ] Pipeline for publishing containers
+- [x] Pipeline for publishing containers
 
 - [x] Make sure the sdks are available via go get/install
 
